@@ -3,11 +3,19 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 const Student = require("./models/Student");
+
 const app = express();
+const PORT = process.env.PORT || 5000; // ✅ Pehle define karo
+
 // Middleware
 app.use(express.json());
-app.use(cors());
-//MongoDB Connection
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST", "DELETE"],
+  credentials: true
+}));
+
+// MongoDB Connection
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Atlas Connected"))
@@ -23,8 +31,11 @@ app.post("/api/admission", async (req, res) => {
     res.status(500).json({ error: "Server Error" });
   }
 });
-// Root route for Vercel testing
+
+// Root route
 app.get("/", (req, res) => res.send("Backend is running..."));
-const PORT = process.env.PORT || 5000;
+
+// ✅ Sirf ek baar listen
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-module.exports = app; // Vercel ke liye zaroori hai
+
+module.exports = app;
