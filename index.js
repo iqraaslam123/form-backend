@@ -10,9 +10,9 @@ const PORT = process.env.PORT || 5000; // ✅ Pehle define karo
 // Middleware
 app.use(express.json());
 app.use(cors({
-  origin: "*",
+  origin: "https://form-frontend-two.vercel.app",  // ← yahan
   methods: ["GET", "POST", "DELETE"],
-  credentials: true
+  credentials: false
 }));
 
 // MongoDB Connection
